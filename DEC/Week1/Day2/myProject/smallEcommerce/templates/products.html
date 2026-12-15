@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="grid grid-cols-3 gap-6 p-6" >
+      {% for product in data %}
+
+      <div class="shadow p-5 rounded-2xl" >
+        <h1>Name : {{ product.name }}</h1>
+        <img class="h-56" src="{{ product.image }}" alt="" />
+        <p>Price: {{ product.price }}</p>
+        <p>Category: {{ product.category }}</p>
+        <p>Stock: {{ product.stock }}</p>
+
+        <a href="{{product.id}}" class="bg-green-500 text-white py-2 px-6 mt-3 inline-block rounded-2xl hover:bg-green-400" >View Details</a>
+      </div>
+
+      {% endfor %}
+    </div>
+  </body>
+</html>
