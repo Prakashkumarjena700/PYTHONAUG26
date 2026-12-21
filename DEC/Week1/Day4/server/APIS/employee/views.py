@@ -58,3 +58,55 @@ def get_employee(request):
     })    
     
     
+@api_view(['PUT'])
+def edit_employee(request,id):
+    
+    try:
+        emp = Employee.objects.get(id = id)  
+    except Employee.DoesNotExist:
+        return Response({
+            'status':False,
+            'message':'Employee Not found'
+        })    
+    
+    ser_res = EmployeeSerilizer(
+        emp,
+        request.data,
+        partial=True
+    )
+    
+    if ser_res.is_valid():
+        ser_res.save()
+        
+        return Response({
+            'status':True,
+            'message':'Employee updated',
+            'data':ser_res.data
+        })
+    
+    return Response({
+        'status':False,
+        'message':'Employe updated faild',
+        'errors' :ser_res.errors
+    })    
+    
+@api_view(['DELETE'])
+def delete_employee(request,id):
+    
+    try:
+        emp = Employee.objects.get(id = id)
+        
+    except Employee.DoesNotExist:
+        
+        return Response({
+            'status':False,
+            'message':'Empl not found'
+        })    
+        
+    emp.delete()   
+    
+    return Response({
+        'status':True,
+        'message':'Employee deleted success'
+    })
+    
