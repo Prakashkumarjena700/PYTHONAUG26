@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.contrib.auth import authenticate
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
@@ -24,3 +25,52 @@ def register(request):
     
     return Response(ser_res.errors)
 
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def login(request):
+    username = request.data.get("username")
+    password = request.data.get("password")
+    
+    if not username or not password:
+        return Response({
+            'status':False,
+            'message':'Please provide both username and password'
+        })
+        
+    user = authenticate(username = username, password=password)    
+    
+    if user is None:
+        return Response({
+            'status' : False,
+            'message': 'Invalid username or password'
+        })
+    
+    token, _ = Token.objects.get_or_create(user = user)
+    
+    return Response({
+        'status' : True,
+        'message' : 'Login Success',
+        'token' : token.key,
+        'username' : user.username  
+    })
+    
+@api_view(['GET'])    
+@permission_classes([IsAuthenticated])
+def profile(request):
+    
+    return Response({
+        'status':True,
+        'message':'Profile get successfully',
+        'username': request.user.username,
+        'email': request.user.email,
+    })
+    
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def logout(request):
+    request.user.auth_token.delete()
+    return Response({
+        'status':True,
+        'message':'Logout Success'
+    })    
+    
