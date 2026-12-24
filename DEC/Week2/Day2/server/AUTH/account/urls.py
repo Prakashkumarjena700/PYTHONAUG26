@@ -6,4 +6,5 @@ urlpatterns = [
     path('login/', views.login),
     path('profile/', views.profile),
     path('logout/', views.logout),
+    path('user-profile/<int:user_id>/', views.update_user_profile)
 ]
